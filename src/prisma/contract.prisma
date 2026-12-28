@@ -1,0 +1,57 @@
+// use prisma-8
+// Contract inferred from the live database schema. Edit as needed, then run `prisma contract emit`.
+
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model NguoiDung {
+  nguoiDungId Int                                    @id(map: "nguoi_dung_pkey") @default(autoincrement()) @map("nguoi_dung_id")
+  email       String(storage: varchar, length: 100)  @unique(map: "nguoi_dung_email_key")
+  matKhau     String(storage: varchar, length: 255)? @map("mat_khau")
+  hoTen       String(storage: varchar, length: 50)   @map("ho_ten")
+  tuoi        Int?
+  anhDaiDien  String(storage: varchar, length: 255)? @map("anh_dai_dien")
+  binhLuans   BinhLuan[]
+  hinhAnhs    HinhAnh[]
+  luuAnhs     LuuAnh[]
+
+  @@map("nguoi_dung")
+}
+
+model HinhAnh {
+  hinhId      Int                                    @id(map: "hinh_anh_pkey") @default(autoincrement()) @map("hinh_id")
+  tenHinh     String(storage: varchar, length: 100)  @map("ten_hinh")
+  duongDan    String(storage: varchar, length: 255)  @map("duong_dan")
+  moTa        String(storage: varchar, length: 255)? @map("mo_ta")
+  nguoiDungId Int?                                   @map("nguoi_dung_id")
+  binhLuans   BinhLuan[]
+  luuAnhs     LuuAnh[]
+  nguoiDung   NguoiDung?                             @relation(fields: [nguoiDungId], references: [nguoiDungId], onDelete: Cascade, map: "hinh_anh_nguoi_dung_id_fkey", index: false)
+
+  @@map("hinh_anh")
+}
+
+model BinhLuan {
+  binhLuanId   Int                                    @id(map: "binh_luan_pkey") @default(autoincrement()) @map("binh_luan_id")
+  nguoiDungId  Int?                                   @map("nguoi_dung_id")
+  hinhId       Int?                                   @map("hinh_id")
+  ngayBinhLuan Date?                                  @default(sql`CURRENT_DATE`) @map("ngay_binh_luan")
+  noiDung      String(storage: varchar, length: 255)? @map("noi_dung")
+  hinh         HinhAnh?                               @relation(fields: [hinhId], references: [hinhId], onDelete: Cascade, map: "binh_luan_hinh_id_fkey", index: false)
+  nguoiDung    NguoiDung?                             @relation(fields: [nguoiDungId], references: [nguoiDungId], onDelete: Cascade, map: "binh_luan_nguoi_dung_id_fkey", index: false)
+
+  @@map("binh_luan")
+}
+
+model LuuAnh {
+  nguoiDungId Int       @map("nguoi_dung_id")
+  hinhId      Int       @map("hinh_id")
+  ngayLuu     Date?     @default(sql`CURRENT_DATE`) @map("ngay_luu")
+  hinh        HinhAnh   @relation(fields: [hinhId], references: [hinhId], onDelete: Cascade, map: "luu_anh_hinh_id_fkey", index: false)
+  nguoiDung   NguoiDung @relation(fields: [nguoiDungId], references: [nguoiDungId], onDelete: Cascade, map: "luu_anh_nguoi_dung_id_fkey", index: "luu_anh_pkey")
+
+  @@id([nguoiDungId, hinhId], map: "luu_anh_pkey")
+  @@map("luu_anh")
+}
