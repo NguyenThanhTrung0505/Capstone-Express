@@ -12,7 +12,7 @@ const _setAuthCookie = (res, accessToken, refreshToken) => {
     });
 };
 
-const userController = {
+const authController = {
     register: async (req, res, next) => {
         try {
             const data = await authService.register(req.body);
@@ -37,6 +37,25 @@ const userController = {
             next(error);
         }
     },
+    refreshToken: async (req, res, next) => {
+        try {
+            const { accessToken, refreshToken } = req.cookies;
+            if (!accessToken || !refreshToken) {
+                throw new Error("Access token or refresh token is missing");
+            }
+            const { newAccessToken, newRefreshToken } =
+                await authService.refreshToken(refreshToken, accessToken);
+            _setAuthCookie(res, newAccessToken, newRefreshToken);
+            const resData = responseSuccess(
+                { newAccessToken, newRefreshToken },
+                "Tokens refreshed successfully",
+                200,
+            );
+            res.status(resData.statusCode).json(resData);
+        } catch (error) {
+            next(error);
+        }
+    },
 };
 
-export default userController;
+export default authController;

@@ -1,8 +1,9 @@
 import express from "express";
-import userController from "../controllers/auth.controller";
+import authController from "../controllers/auth.controller";
 
 const authRoutes = express.Router();
-authRoutes.post("/register", userController.register);
-authRoutes.post("/login", userController.login);
+authRoutes.post("/register", authController.register);
+authRoutes.post("/login", authController.login);
+authRoutes.post("/refresh-token", authController.refreshToken);
 
 export default authRoutes;

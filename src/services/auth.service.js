@@ -35,6 +35,28 @@ const authService = {
         delete userExists.matKhau;
         return { userExists, accessToken, refreshToken };
     },
+    refreshToken: async (refreshToken, accessToken) => {
+        const decodedAccess = tokenService.verifyAccessToken(accessToken, {
+            ignoreExpiration: true,
+        });
+        const decodedRefresh = tokenService.verifyRefreshToken(refreshToken);
+        if (decodedAccess.sub !== decodedRefresh.sub) {
+            throw new BadRequestException("Token user mismatch");
+        }
+        const userExists = await authRepository.findUserById(
+            decodedRefresh.sub,
+        );
+        if (!userExists) {
+            throw new BadRequestException("User does not exist");
+        }
+        const newAccessToken = tokenService.generateAccessToken(
+            userExists.nguoiDungId,
+        );
+        const newRefreshToken = tokenService.generateRefreshToken(
+            userExists.nguoiDungId,
+        );
+        return { newAccessToken, newRefreshToken };
+    },
 };
 
 export default authService;
