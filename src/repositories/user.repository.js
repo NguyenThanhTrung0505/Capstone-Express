@@ -10,6 +10,14 @@ const userRepository = {
             tuoi: updateData.age,
         });
     },
+
+    updateAvatar: async (userId, avatarUrl) => {
+        return await db.orm.public.NguoiDung.whereUnique({
+            id: userId,
+        }).updateFirst({
+            anhDaiDien: avatarUrl,
+        });
+    },
 };
 
 export default userRepository;

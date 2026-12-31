@@ -1,3 +1,5 @@
+import uploadToCloudinary from "../common/config/uploadToCloudinary";
+import { BadRequestException } from "../common/helpers/exception.helper";
 import { responseSuccess } from "../common/helpers/reponse.helper";
 import userService from "../services/user.service";
 
@@ -30,9 +32,8 @@ const userController = {
     uploadAvatar: async (req, res, next) => {
         try {
             if (!req.file) {
-                throw new Error("No file uploaded");
+                throw new BadRequestException("No file uploaded");
             }
-
             const result = await uploadToCloudinary(req.file.buffer, "avatars");
             const userId = req.user.id;
             const updatedUser = await userService.updateAvatar(

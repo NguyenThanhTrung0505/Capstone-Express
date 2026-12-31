@@ -28,6 +28,23 @@ const userService = {
         delete updatedUser.matKhau;
         return updatedUser;
     },
+
+    updateAvatar: async (userId, avatarUrl) => {
+        if (!userId) {
+            throw new BadRequestException(
+                "User ID is required to update avatar",
+            );
+        }
+        if (!avatarUrl) {
+            throw new BadRequestException("Avatar URL is required");
+        }
+        const updatedUser = await userRepository.updateAvatar(
+            userId,
+            avatarUrl,
+        );
+        delete updatedUser.matKhau;
+        return updatedUser;
+    },
 };
 
 export default userService;

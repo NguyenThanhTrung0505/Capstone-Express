@@ -1,7 +1,7 @@
 export const paginationValidate = (query) => {
     let { page, pageSize } = query;
     const pageDefault = 1;
-    const pageSizeDefault = 3;
+    const pageSizeDefault = 10;
     const maxPageSize = 500;
     page = Number(page);
     pageSize = Number(pageSize);
