@@ -13,6 +13,7 @@ export const appError = (err, req, res, next) => {
         err.data || null,
         err?.message,
         err.statusCode || 500,
+        err?.stack,
     );
     res.status(resError.statusCode).json(resError);
 };

@@ -5,6 +5,7 @@ const imageRepository = {
         return await db.orm.public.HinhAnh.with(
             (q) => name && q.where((h) => h.tenHinh.ilike(`%${name}%`)),
         )
+            .include("nguoiDung", (n) => n.select("anhDaiDien", "hoTen"))
             .limit(limit)
             .offset(offset)
             .all();
@@ -23,7 +24,11 @@ const imageRepository = {
                 p
                     .select("ngayLuu")
                     .include("hinh", (h) =>
-                        h.select("tenHinh", "moTa", "duongDan"),
+                        h
+                            .select("tenHinh", "moTa", "duongDan")
+                            .include("nguoiDung", (n) =>
+                                n.select("anhDaiDien", "hoTen"),
+                            ),
                     ),
             )
             .first();

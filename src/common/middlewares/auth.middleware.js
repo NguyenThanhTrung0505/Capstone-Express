@@ -12,7 +12,7 @@ export const protectedMiddleware = async (req, res, next) => {
         throw new UnAuthorizedException("AccessToken không hợp lệ");
     }
     const userId = decoded.sub;
-    const user = await authRepository.getUserById(userId);
-    req.user = user;
+    const user = await authRepository.findUserById(userId);
+    req.user = { ...user, id: user.nguoiDungId };
     next();
 };

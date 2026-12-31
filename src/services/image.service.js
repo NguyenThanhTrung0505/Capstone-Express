@@ -1,3 +1,4 @@
+import uploadToCloudinary from "../common/config/uploadToCloudinary";
 import { BadRequestException } from "../common/helpers/exception.helper";
 import imageRepository from "../repositories/image.repository";
 
@@ -8,8 +9,8 @@ const imageService = {
             throw new BadRequestException("Không tìm thấy dữ liệu");
         }
         return {
-            limit,
-            offset,
+            page: offset + 1,
+            pageSize: limit,
             data,
         };
     },
@@ -28,7 +29,7 @@ const imageService = {
         if (!userId) {
             throw new BadRequestException("Không tìm thấy id của người dùng");
         }
-        const data = await imageRepository.getSaveImage(id);
+        const data = await imageRepository.getSaveImage(userId);
         if (!data) {
             throw new BadRequestException("Chưa có ảnh nào được lưu");
         }

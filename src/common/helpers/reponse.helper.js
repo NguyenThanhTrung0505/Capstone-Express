@@ -15,11 +15,13 @@ export const responseError = (
     data = null,
     message = "Error",
     statusCode = 500,
+    stack = null,
 ) => {
     return {
         success: false,
         message,
         statusCode,
         data,
+        stack,
     };
 };

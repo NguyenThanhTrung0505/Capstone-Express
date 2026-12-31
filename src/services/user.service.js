@@ -1,4 +1,6 @@
 import { BadRequestException } from "../common/helpers/exception.helper";
+import authRepository from "../repositories/auth.repository";
+import userRepository from "../repositories/user.repository";
 
 const userService = {
     getMe: async (userId) => {
@@ -7,7 +9,7 @@ const userService = {
                 "User ID is required to get user information",
             );
         }
-        const user = await authRepository.getUserById(userId);
+        const user = await authRepository.findUserById(userId);
         if (!user) {
             throw new BadRequestException("User not found");
         }
@@ -21,10 +23,7 @@ const userService = {
                 "User ID is required to update user information",
             );
         }
-        const updatedUser = await authRepository.updateUserById(
-            userId,
-            updateData,
-        );
+        const updatedUser = await userRepository.updateMe(userId, updateData);
         delete updatedUser.matKhau;
         return updatedUser;
     },

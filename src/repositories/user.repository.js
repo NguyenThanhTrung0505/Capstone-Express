@@ -3,7 +3,7 @@ import { db } from "../prisma/db";
 const userRepository = {
     updateMe: async (userId, updateData) => {
         return await db.orm.public.NguoiDung.whereUnique({
-            id: userId,
+            nguoiDungId: userId,
         }).updateFirst({
             email: updateData.email,
             hoTen: updateData.name,
@@ -13,7 +13,7 @@ const userRepository = {
 
     updateAvatar: async (userId, avatarUrl) => {
         return await db.orm.public.NguoiDung.whereUnique({
-            id: userId,
+            nguoiDungId: userId,
         }).updateFirst({
             anhDaiDien: avatarUrl,
         });

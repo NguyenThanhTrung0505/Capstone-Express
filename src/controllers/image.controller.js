@@ -89,7 +89,10 @@ const imageController = {
     uploadImage: async (req, res, next) => {
         try {
             const userId = Number(req.user.id);
-            const payload = req.body;
+            const payload = {
+                name: req.body.name,
+                description: req.body.description,
+            };
             const data = await imageService.uploadImage(
                 userId,
                 payload,
